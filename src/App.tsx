@@ -1,70 +1,77 @@
+import { Suspense, lazy } from "react";
 import { Routes, Route } from "react-router-dom";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
 import { ProtectedRoute } from "@/components/common/ProtectedRoute";
-
 import LandingPage from "@/pages/LandingPage";
-import NotFoundPage from "@/pages/NotFoundPage";
-import LoginPage from "@/pages/auth/LoginPage";
-import RegisterPage from "@/pages/auth/RegisterPage";
-import ProfilePage from "@/pages/ProfilePage";
 
-import StudentDashboard from "@/pages/student/StudentDashboard";
-import CoursesPage from "@/pages/student/CoursesPage";
-import CourseDetailsPage from "@/pages/student/CourseDetailsPage";
-import RegistrationsPage from "@/pages/student/RegistrationsPage";
-import TimetablePage from "@/pages/student/TimetablePage";
-import TranscriptPage from "@/pages/student/TranscriptPage";
+const NotFoundPage = lazy(() => import("@/pages/NotFoundPage"));
+const LoginPage = lazy(() => import("@/pages/auth/LoginPage"));
+const RegisterPage = lazy(() => import("@/pages/auth/RegisterPage"));
+const ProfilePage = lazy(() => import("@/pages/ProfilePage"));
 
-import AdminDashboard from "@/pages/admin/AdminDashboard";
-import AdminStudentsPage from "@/pages/admin/AdminStudentsPage";
-import AdminInstructorsPage from "@/pages/admin/AdminInstructorsPage";
-import AdminDepartmentsPage from "@/pages/admin/AdminDepartmentsPage";
-import AdminSemestersPage from "@/pages/admin/AdminSemestersPage";
-import AdminCoursesPage from "@/pages/admin/AdminCoursesPage";
-import AdminRegistrationsPage from "@/pages/admin/AdminRegistrationsPage";
-import AdminReportsPage from "@/pages/admin/AdminReportsPage";
+const StudentDashboard = lazy(() => import("@/pages/student/StudentDashboard"));
+const CoursesPage = lazy(() => import("@/pages/student/CoursesPage"));
+const CourseDetailsPage = lazy(() => import("@/pages/student/CourseDetailsPage"));
+const RegistrationsPage = lazy(() => import("@/pages/student/RegistrationsPage"));
+const TimetablePage = lazy(() => import("@/pages/student/TimetablePage"));
+const TranscriptPage = lazy(() => import("@/pages/student/TranscriptPage"));
+
+const AdminDashboard = lazy(() => import("@/pages/admin/AdminDashboard"));
+const AdminStudentsPage = lazy(() => import("@/pages/admin/AdminStudentsPage"));
+const AdminInstructorsPage = lazy(() => import("@/pages/admin/AdminInstructorsPage"));
+const AdminDepartmentsPage = lazy(() => import("@/pages/admin/AdminDepartmentsPage"));
+const AdminSemestersPage = lazy(() => import("@/pages/admin/AdminSemestersPage"));
+const AdminCoursesPage = lazy(() => import("@/pages/admin/AdminCoursesPage"));
+const AdminRegistrationsPage = lazy(() => import("@/pages/admin/AdminRegistrationsPage"));
+const AdminReportsPage = lazy(() => import("@/pages/admin/AdminReportsPage"));
+
+function PageLoader() {
+  return (
+    <div style={{ display: "flex", justifyContent: "center", padding: "4rem" }}>
+      Loading...
+    </div>
+  );
+}
 
 export default function App() {
   return (
-    <Routes>
-      <Route path="/" element={<LandingPage />} />
-      <Route path="/login" element={<LoginPage />} />
-      <Route path="/register" element={<RegisterPage />} />
-
-      {/* Student */}
-      <Route element={<ProtectedRoute allow={["STUDENT"]} />}>
-        <Route element={<DashboardLayout />}>
-          <Route path="/student/dashboard" element={<StudentDashboard />} />
-          <Route path="/student/courses" element={<CoursesPage />} />
-          <Route path="/student/courses/:id" element={<CourseDetailsPage />} />
-          <Route path="/student/registrations" element={<RegistrationsPage />} />
-          <Route path="/student/timetable" element={<TimetablePage />} />
-          <Route path="/student/transcript" element={<TranscriptPage />} />
+    <Suspense fallback={<PageLoader />}>
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+        {/* Student */}
+        <Route element={<ProtectedRoute allow={["STUDENT"]} />}>
+          <Route element={<DashboardLayout />}>
+            <Route path="/student/dashboard" element={<StudentDashboard />} />
+            <Route path="/student/courses" element={<CoursesPage />} />
+            <Route path="/student/courses/:id" element={<CourseDetailsPage />} />
+            <Route path="/student/registrations" element={<RegistrationsPage />} />
+            <Route path="/student/timetable" element={<TimetablePage />} />
+            <Route path="/student/transcript" element={<TranscriptPage />} />
+          </Route>
         </Route>
-      </Route>
-
-      {/* Admin */}
-      <Route element={<ProtectedRoute allow={["ADMIN"]} />}>
-        <Route element={<DashboardLayout />}>
-          <Route path="/admin/dashboard" element={<AdminDashboard />} />
-          <Route path="/admin/students" element={<AdminStudentsPage />} />
-          <Route path="/admin/instructors" element={<AdminInstructorsPage />} />
-          <Route path="/admin/departments" element={<AdminDepartmentsPage />} />
-          <Route path="/admin/semesters" element={<AdminSemestersPage />} />
-          <Route path="/admin/courses" element={<AdminCoursesPage />} />
-          <Route path="/admin/registrations" element={<AdminRegistrationsPage />} />
-          <Route path="/admin/reports" element={<AdminReportsPage />} />
+        {/* Admin */}
+        <Route element={<ProtectedRoute allow={["ADMIN"]} />}>
+          <Route element={<DashboardLayout />}>
+            <Route path="/admin/dashboard" element={<AdminDashboard />} />
+            <Route path="/admin/students" element={<AdminStudentsPage />} />
+            <Route path="/admin/instructors" element={<AdminInstructorsPage />} />
+            <Route path="/admin/departments" element={<AdminDepartmentsPage />} />
+            <Route path="/admin/semesters" element={<AdminSemestersPage />} />
+            <Route path="/admin/courses" element={<AdminCoursesPage />} />
+            <Route path="/admin/registrations" element={<AdminRegistrationsPage />} />
+            <Route path="/admin/reports" element={<AdminReportsPage />} />
+          </Route>
         </Route>
-      </Route>
-
-      {/* Shared */}
-      <Route element={<ProtectedRoute allow={["STUDENT", "ADMIN", "INSTRUCTOR"]} />}>
-        <Route element={<DashboardLayout />}>
-          <Route path="/profile" element={<ProfilePage />} />
+        {/* Shared */}
+        <Route element={<ProtectedRoute allow={["STUDENT", "ADMIN", "INSTRUCTOR"]} />}>
+          <Route element={<DashboardLayout />}>
+            <Route path="/profile" element={<ProfilePage />} />
+          </Route>
         </Route>
-      </Route>
-
-      <Route path="*" element={<NotFoundPage />} />
-    </Routes>
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </Suspense>
   );
 }
