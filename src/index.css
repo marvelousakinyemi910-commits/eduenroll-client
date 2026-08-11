@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #14532D;
+  --color-primary-dark: #0B3A1F;
+  --color-secondary: #DCFCE7;
+  --color-accent: #10B981;
+  --color-ink: #1F2937;
+  --color-mist: #F8FAFC;
+}
+
+.dark {
+  --color-mist: #0B1210;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-mist text-ink font-body antialiased;
+}
+
+h1, h2, h3, h4 {
+  @apply font-display;
+}
+
+/* Visible keyboard focus everywhere, per accessibility floor */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #cfe8d8;
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Subtle glassmorphism utility used on floating surfaces (navbar, modals) */
+.glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.dark .glass {
+  background: rgba(11, 18, 16, 0.7);
+}
+
+/* The "seat meter" signature element — a thin capacity bar reused on every
+   course card across the app, tying the visual identity to the product's
+   core promise: no over-enrollment, always know your odds of getting a seat. */
+.seat-meter {
+  height: 6px;
+  border-radius: 999px;
+  background: #E5EFE9;
+  overflow: hidden;
+}
+.seat-meter > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #10B981, #14532D);
+  transition: width 0.6s ease;
+}
