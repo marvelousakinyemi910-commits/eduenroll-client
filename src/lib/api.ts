@@ -16,8 +16,12 @@ export function getAccessToken() {
 }
 
 api.interceptors.request.use((config) => {
+  config.headers = config.headers || {};
   if (accessToken) {
     config.headers.Authorization = `Bearer ${accessToken}`;
+  }
+  if (import.meta.env.DEV) {
+    console.debug("[api] request", config.method, config.url, { accessToken: !!accessToken });
   }
   return config;
 });
@@ -52,6 +56,7 @@ api.interceptors.response.use(
         }
         const token = await refreshPromise;
         if (token) {
+          original.headers = original.headers || {};
           original.headers.Authorization = `Bearer ${token}`;
           return api(original);
         }

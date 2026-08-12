@@ -28,7 +28,13 @@ export default function LoginPage() {
     try {
       const user = await login(values.email, values.password);
       toast.success(`Welcome back, ${user.student?.fullName ?? user.admin?.fullName ?? user.email}`);
-      navigate(user.role === "ADMIN" ? "/admin/dashboard" : "/student/dashboard");
+      if (user.role === "ADMIN") {
+        navigate("/admin/dashboard");
+      } else if (user.role === "STUDENT") {
+        navigate("/student/dashboard");
+      } else {
+        navigate("/profile");
+      }
     } catch (err) {
       toast.error(apiErrorMessage(err, "Invalid email or password"));
     }

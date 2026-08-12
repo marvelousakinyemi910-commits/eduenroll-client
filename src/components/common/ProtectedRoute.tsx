@@ -16,7 +16,9 @@ export function ProtectedRoute({ allow }: { allow: Role[] }) {
 
   if (!user) return <Navigate to="/login" replace />;
   if (!allow.includes(user.role)) {
-    return <Navigate to={user.role === "ADMIN" ? "/admin/dashboard" : "/student/dashboard"} replace />;
+    const fallback =
+      user.role === "ADMIN" ? "/admin/dashboard" : user.role === "STUDENT" ? "/student/dashboard" : "/profile";
+    return <Navigate to={fallback} replace />;
   }
 
   return <Outlet />;
