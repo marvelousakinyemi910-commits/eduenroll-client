@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
 import { GraduationCap, ShieldCheck, CalendarClock, BarChart3, ArrowRight } from "lucide-react";
 import { SeatMeter } from "@/components/ui/SeatMeter";
 import { Button } from "@/components/ui/Button";
@@ -53,11 +52,7 @@ export default function LandingPage() {
 
       {/* Hero */}
       <section className="max-w-7xl mx-auto px-6 pt-16 pb-20 grid lg:grid-cols-2 gap-14 items-center">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
+        <div>
           <span className="inline-block text-xs font-mono uppercase tracking-wider text-forest-700 bg-mint px-3 py-1 rounded-full mb-5">
             Course registration, done right
           </span>
@@ -78,23 +73,12 @@ export default function LandingPage() {
               <Button size="lg" variant="outline">I already have one</Button>
             </Link>
           </div>
-        </motion.div>
+        </div>
 
         {/* Signature element: live seat meters on a stacked card deck */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.15 }}
-          className="space-y-4"
-        >
-          {demoCourses.map((c, i) => (
-            <motion.div
-              key={c.code}
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.4, delay: 0.2 + i * 0.1 }}
-              className="bg-white rounded-xl2 border border-gray-100 shadow-card p-5"
-            >
+        <div className="space-y-4">
+          {demoCourses.map((c) => (
+            <div key={c.code} className="bg-white rounded-xl2 border border-gray-100 shadow-card p-5">
               <div className="flex items-center justify-between mb-3">
                 <div>
                   <p className="font-mono text-xs text-forest-700 font-semibold">{c.code}</p>
@@ -103,9 +87,9 @@ export default function LandingPage() {
                 <span className="text-xs text-gray-400">{c.credits} credits</span>
               </div>
               <SeatMeter current={c.enrolled} max={c.max} />
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
       </section>
 
       {/* Features */}
